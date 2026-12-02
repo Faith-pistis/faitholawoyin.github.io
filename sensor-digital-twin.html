@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive digital twin of a 30 kHz fiber-optic pressure sensor signal chain, with source drift and photodiode feedback controls." />
+  <title>Optical Sensor Digital Twin | Faith Olawoyin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="sensor-digital-twin.css" />
+</head>
+<body class="twin-page">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html#top">Faith<span>Olawoyin</span></a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="#waveTitle" class="nav-current">Sensor Twin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container twin-main">
+    <section class="twin-intro">
+      <p class="eyebrow">Interactive engineering model</p>
+      <h1>30 kHz Optical Pressure Sensor Digital Twin</h1>
+      <p class="twin-lede">Explore how the fiber gap, source level, electrical noise, and source drift shape the receiver and ADC signals. Compare the same operating point with the source left open loop and with photodiode feedback enabled.</p>
+      <div class="model-status"><span aria-hidden="true"></span> Live signal model · 30 kHz carrier · 5 V front end · 3.3 V ADC</div>
+    </section>
+
+    <section class="twin-layout" aria-label="Interactive sensor model">
+      <aside class="twin-controls glass-card">
+        <div class="panel-heading"><div><p class="eyebrow">Set the operating point</p><h2>Sensor controls</h2></div><button id="resetModel" class="text-button" type="button">Reset</button></div>
+
+        <div class="control-group">
+          <div class="control-title"><label for="gapControl">Fiber-to-diaphragm gap</label><output id="gapOutput" for="gapControl">1.00 mm</output></div>
+          <input id="gapControl" type="range" min="0.2" max="2.0" value="1.0" step="0.01">
+          <div class="range-ends"><span>0.20 mm</span><span>2.00 mm</span></div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title"><label for="sourceControl">Source intensity</label><output id="sourceOutput" for="sourceControl">100%</output></div>
+          <input id="sourceControl" type="range" min="60" max="140" value="100" step="1">
+          <div class="range-ends"><span>60%</span><span>140%</span></div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title"><label for="noiseControl">Receiver noise</label><output id="noiseOutput" for="noiseControl">4.0 mV RMS</output></div>
+          <input id="noiseControl" type="range" min="0" max="20" value="4" step="0.1">
+          <div class="range-ends"><span>0</span><span>20 mV RMS</span></div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title"><label for="driftControl">Source drift</label><output id="driftOutput" for="driftControl">0%</output></div>
+          <input id="driftControl" type="range" min="-30" max="30" value="0" step="1">
+          <div class="range-ends"><span>−30%</span><span>+30%</span></div>
+          <p class="control-help">Change in source output from its nominal value for this snapshot.</p>
+        </div>
+
+        <label class="feedback-toggle" for="feedbackControl">
+          <span class="switch"><input id="feedbackControl" type="checkbox" checked><span class="switch-track"></span></span>
+          <span><strong>Photodiode feedback</strong><small>Adjust source drive to hold monitored output near target</small></span>
+          <span class="toggle-state" id="feedbackState">ON</span>
+        </label>
+
+        <div class="control-footnote"><strong>Signal chain</strong><span>Optical return → OPF482 receiver → 30 kHz band-pass → ADC (0.45–2.85 V)</span></div>
+      </aside>
+
+      <div class="twin-display">
+        <section class="sensor-visual glass-card" aria-labelledby="geometryTitle">
+          <div class="panel-heading"><div><p class="eyebrow">Optical geometry</p><h2 id="geometryTitle">Fiber gap and return light</h2></div><span class="provisional-badge">Provisional gap model</span></div>
+          <div class="geometry-wrap">
+            <svg id="sensorGeometry" viewBox="0 0 680 190" role="img" aria-label="Two optical fibers face a reflective diaphragm; the gap changes with the slider.">
+              <defs>
+                <linearGradient id="fiberFill" x1="0" x2="1"><stop offset="0" stop-color="#153356"/><stop offset="1" stop-color="#67ddff"/></linearGradient>
+                <linearGradient id="diaphragmFill" x1="0" x2="1"><stop offset="0" stop-color="#7085aa"/><stop offset="0.5" stop-color="#e8f2ff"/><stop offset="1" stop-color="#7085aa"/></linearGradient>
+                <marker id="arrowTip" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0d4ff"/></marker>
+              </defs>
+              <rect x="42" y="65" width="234" height="64" rx="9" fill="#0a1d38" stroke="#36577e"/>
+              <rect x="60" y="76" width="200" height="18" rx="9" fill="url(#fiberFill)"/>
+              <rect x="60" y="101" width="200" height="18" rx="9" fill="url(#fiberFill)" opacity=".7"/>
+              <text x="58" y="47" fill="#afc2e2" font-size="13">Transmitter + receiver fibers</text>
+              <path id="emitBeam" d="M260 85 Q350 52 459 83" fill="none" stroke="#5be2ff" stroke-width="3" stroke-dasharray="7 8" opacity=".55"/>
+              <path id="returnBeam" d="M260 109 Q350 137 459 103" fill="none" stroke="#9f8cff" stroke-width="3" stroke-dasharray="7 8" opacity=".55"/>
+              <rect id="diaphragm" x="476" y="38" width="15" height="114" rx="5" fill="url(#diaphragmFill)" stroke="#f3f7ff" stroke-width="1"/>
+              <text x="514" y="91" fill="#c2d1eb" font-size="13">Reflective diaphragm</text>
+              <line id="gapArrow" x1="286" y1="161" x2="466" y2="161" stroke="#c0d4ff" stroke-width="1.5" marker-start="url(#arrowTip)" marker-end="url(#arrowTip)"/>
+              <text id="svgGapLabel" x="376" y="181" text-anchor="middle" fill="#e7f0ff" font-size="13">1.00 mm</text>
+            </svg>
+          </div>
+          <p class="model-note"><strong>Model note:</strong> the optical gap response is a conceptual Gaussian return-coupling curve. The peak location and width are illustrative; no measured gap-to-intensity dataset was provided.</p>
+        </section>
+
+        <section class="wave-panel glass-card" aria-labelledby="waveTitle">
+          <div class="panel-heading"><div><p class="eyebrow">Live waveform view</p><h2 id="waveTitle">Receiver output and ADC input</h2></div><span class="carrier-chip">30 kHz</span></div>
+          <div class="legend-row"><span><i class="legend-dot raw-dot"></i>Open loop</span><span><i class="legend-dot corrected-dot"></i>Photodiode feedback</span></div>
+          <div class="wave-chart"><div class="chart-label">Receiver · mV</div><canvas id="receiverChart" aria-label="Live receiver waveform comparing open-loop and photodiode-feedback output" role="img"></canvas></div>
+          <div class="wave-chart"><div class="chart-label">ADC · V</div><canvas id="adcChart" aria-label="Live ADC waveform comparing open-loop and photodiode-feedback output; range 0.45 to 2.85 volts" role="img"></canvas></div>
+          <p class="wave-caption">600 μs display window · both traces use the same gap, noise, source, and drift settings.</p>
+        </section>
+
+        <section class="readout-grid" aria-label="Current modeled signal values">
+          <article class="readout-card glass-card"><span>Open-loop return</span><strong id="rawPowerReadout">100%</strong><small>relative optical level</small></article>
+          <article class="readout-card glass-card"><span>Feedback drive</span><strong id="driveReadout">1.00×</strong><small>source drive correction</small></article>
+          <article class="readout-card glass-card"><span>ADC peak-to-peak</span><strong id="adcReadout">1.80 V</strong><small id="adcStatus">within input range</small></article>
+        </section>
+      </div>
+    </section>
+
+    <section class="calibration-section glass-card">
+      <div class="panel-heading"><div><p class="eyebrow">Measured calibration context</p><h2>Pressure calibration fit summary</h2></div><span class="measured-badge">Measured pressure runs</span></div>
+      <p class="calibration-intro">Your provided summaries describe calibration fits from demodulated magnitude (MAG, mV) to pressure (psi). They support the pressure-calibration side of the project, but do not identify the optical response as a function of fiber gap. This table therefore does not tune the provisional gap model above.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Runs</th><th>Best fit shown</th><th>RMSE</th><th>MAE</th><th>R²</th><th>Max |error|</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1–7</th><td>Cubic</td><td>23.90 psi</td><td>19.06 psi</td><td>0.99224</td><td>77.51 psi</td></tr>
+          <tr><th scope="row">8–12</th><td>Cubic</td><td>16.36 psi</td><td>13.06 psi</td><td>0.99649</td><td>58.98 psi</td></tr>
+        </tbody>
+      </table></div>
+      <p class="calibration-source">Source: supplied calibration metric files. Group 1–7 baseline demodulated magnitude ≈88 mV; group 8–12 ≈86 mV. Fit error values are in psi over the reported 0–1000 psi calibration range.</p>
+    </section>
+
+    <section class="model-limits">
+      <h2>What this model represents</h2>
+      <p>This browser model illustrates a 30 kHz sinusoidal signal passing through an optical return, receiver, band-pass stage, and ADC. The photodiode loop corrects source output changes within a bounded drive range. Noise is applied to both simulated traces; the model does not reproduce the analog circuit's measured noise spectrum, IQ/PLL demodulation, or a pressure-to-displacement mechanics model.</p>
+      <a href="index.html#projects" class="back-link">Back to selected projects</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><p>© <span id="year"></span> Faith Olawoyin</p><p>Interactive sensor model</p></div></footer>
+  <script src="sensor-digital-twin.js"></script>
+</body>
+</html>
