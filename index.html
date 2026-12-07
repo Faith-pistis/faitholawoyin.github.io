@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/bottle-fea/project.css" />
 </head>
 <body>
   <div class="bg-orb orb-1"></div>
@@ -223,6 +224,13 @@
           <a href="#projects">Open project details</a>
         </article>
 
+        <article class="gallery-card reveal" data-category="modeling">
+          <span class="gallery-badge">Modeling</span>
+          <h3>Pressurized Aluminum Bottle</h3>
+          <p>How close does a thin aluminum bottle come to yielding at 85 psi? A shell-element study with hand calculations and mesh refinement.</p>
+          <a href="#bottle-fea">View stress analysis</a>
+        </article>
+
         <article class="gallery-card reveal" data-category="sensing">
           <span class="gallery-badge">Instrumentation</span>
           <h3>Barrel-Bar Pressure & Temperature Sensor</h3>
@@ -364,6 +372,36 @@
               <span class="chip">PDEs</span>
               <span class="chip">Poromechanics</span>
             </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" id="bottle-fea" aria-labelledby="bottle-fea-title">
+          <div class="bottle-copy">
+            <div class="project-tag">Structural Modeling</div>
+            <h3 id="bottle-fea-title">Finite Element Analysis of a Pressurized Aluminum Bottle</h3>
+            <p class="bottle-course">ME 4273 · Stress Analysis · Fall 2023</p>
+            <p>I built the threaded bottle geometry in SolidWorks and used shell elements in ANSYS to model its thin aluminum wall. At <strong>85 psi</strong> internal pressure, the peak mid-surface von Mises stress reached <strong>37.53 ksi</strong>, close to the 37.70 ksi yield strength used for 3104-H19 aluminum.</p>
+            <p>I checked hoop and axial stresses against hand calculations and compared five mesh sizes. At 50 psi, the peak equivalent stress was 22,765 psi for each of the three finest mesh settings.</p>
+            <div class="chip-row">
+              <span class="chip">ANSYS Mechanical</span>
+              <span class="chip">SolidWorks</span>
+              <span class="chip">Shell elements</span>
+            </div>
+            <a class="btn btn-secondary" href="assets/bottle-fea/stress-analysis-report.pdf">Read the project report (PDF)</a>
+          </div>
+          <div class="bottle-figures">
+            <figure>
+              <a href="assets/bottle-fea/equivalent-stress.png" aria-label="Open full-size stress contour">
+                <img src="assets/bottle-fea/equivalent-stress.png" loading="lazy" alt="Mid-surface von Mises stress contour on the bottle with a color scale in psi." />
+              </a>
+              <figcaption><strong>Stress at 85 psi</strong>Peak equivalent stress reached 37,533 psi.</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/bottle-fea/boundary-conditions.png" aria-label="Open full-size load and constraint diagram">
+                <img src="assets/bottle-fea/boundary-conditions.png" loading="lazy" alt="ANSYS setup for the 50 psi case, with the pressure load and two displacement conditions labeled." />
+              </a>
+              <figcaption><strong>Loads and constraints</strong>The 50 psi reference run shows the applied pressure and displacement conditions.</figcaption>
+            </figure>
           </div>
         </article>
 
